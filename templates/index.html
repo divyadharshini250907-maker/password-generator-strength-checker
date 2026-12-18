@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SecureKey | Password Security</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <nav class="navbar">
+        <h2>🔐 SecureKey</h2>
+        <span>PERSONAL SECURITY TOOL</span>
+    </nav>
+
+    <header>
+        <p class="tag">YOUR DIGITAL SECURITY STARTS HERE</p>
+
+        <h1>Password Generator
+            <span>& Strength Checker</span>
+        </h1>
+
+        <p class="description">
+            Create powerful passwords and protect
+            your digital identity.
+        </p>
+    </header>
+
+    <div class="cards">
+
+        <section class="card">
+
+            <div class="card-heading">
+                <span class="icon">✦</span>
+                <div>
+                    <h2>Password Generator</h2>
+                    <p>Create a secure random password</p>
+                </div>
+            </div>
+
+            <label>Password Length</label>
+
+            <input type="number"
+                   id="length"
+                   value="12"
+                   min="1"
+                   max="64">
+
+            <div class="options">
+
+                <label>
+                    <input type="checkbox" id="uppercase" checked>
+                    Uppercase Letters
+                </label>
+
+                <label>
+                    <input type="checkbox" id="digits" checked>
+                    Numbers
+                </label>
+
+                <label>
+                    <input type="checkbox" id="symbols">
+                    Special Symbols
+                </label>
+
+            </div>
+
+            <button class="primary-btn"
+                    onclick="generatePassword()">
+                Generate Password →
+            </button>
+
+            <label>Generated Password</label>
+
+            <input type="text"
+                   id="generatedPassword"
+                   placeholder="Your password appears here"
+                   readonly>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="card-heading">
+                <span class="icon">◈</span>
+                <div>
+                    <h2>Strength Checker</h2>
+                    <p>Evaluate your password security</p>
+                </div>
+            </div>
+
+            <label>Enter Your Password</label>
+
+            <input type="password"
+                   id="password"
+                   placeholder="Enter your password">
+
+            <button class="primary-btn"
+                    onclick="checkStrength()">
+                Check Password →
+            </button>
+
+            <div class="result">
+
+                <h3 id="rating">Your Security Rating</h3>
+
+                <h2 id="score">-- / 100</h2>
+
+                <div class="progress">
+                    <div id="meter"></div>
+                </div>
+
+                <h3>Security Recommendations</h3>
+
+                <ul id="tips">
+                    <li>Your password tips will appear here.</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <p>SecureKey © 2026 | Password Security Project</p>
+        <p>Built with Python & Flask</p>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+</body>
+</html>
